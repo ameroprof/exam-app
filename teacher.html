@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لوحة المعلم - الامتحان النهائي</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .admin-shell { width:min(1180px,calc(100% - 32px)); margin:24px auto 64px; }
+    .admin-grid { display:grid; grid-template-columns:240px 1fr; gap:12px; }
+    .admin-sidebar, .admin-content { background:#fff; border:1px solid var(--line); border-radius:8px; }
+    .admin-sidebar { padding:16px; }
+    .admin-content { padding:16px; min-height:500px; }
+    .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:14px; }
+    .stat { border:1px solid var(--line); padding:12px; border-radius:6px; }
+    .stat span { display:block; color:var(--muted); font-size:12px; }
+    .table-wrap { overflow:auto; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th,td { border-bottom:1px solid var(--line); padding:9px 8px; text-align:right; }
+    th { background:#f7f9fa; }
+    .status-active { color:#9a7415; } .status-submitted { color:var(--green); }
+    .student-row { cursor:pointer; }
+    .student-row:hover { background:#f3f8f7; }
+    .toolbar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+    @media(max-width:760px){.admin-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+  <header class="school-header">
+    <div class="school-name"><strong>مدرسة ذكور وادي السير الإعدادية</strong><span>وكالة الأمم المتحدة لإغاثة وتشغيل اللاجئين الفلسطينيين – UNRWA</span></div>
+    <div class="exam-title">لوحة المعلم | المهارات الرقمية | الصف الثامن</div>
+  </header>
+
+  <main class="admin-shell">
+    <section id="teacherLogin" class="panel login-panel">
+      <div class="panel-heading"><span class="eyebrow">لوحة الإدارة</span><h1>دخول المعلم</h1></div>
+      <form id="teacherLoginForm" class="form-grid">
+        <label>كلمة المرور
+          <input id="teacherPassword" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="primary-button" type="submit">دخول الآمن</button>
+      </form>
+      <p id="teacherLoginError" class="error-message"></p>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="admin-grid">
+        <aside class="admin-sidebar">
+          <strong>عامر كراجه</strong>
+          <p class="error-message" id="serverState">متصل بالخادم</p>
+          <button id="exportCsv" class="secondary-button">تصدير CSV</button>
+        </aside>
+        <div class="admin-content">
+          <div class="stats">
+            <div class="stat"><span>جميع الطلبة</span><strong id="statAll">0</strong></div>
+            <div class="stat"><span>بدأوا الامتحان</span><strong id="statStarted">0</strong></div>
+            <div class="stat"><span>داخل الامتحان</span><strong id="statActive">0</strong></div>
+            <div class="stat"><span>سلّموا</span><strong id="statSubmitted">0</strong></div>
+          </div>
+          <div class="toolbar">
+            <input id="searchStudent" class="text-answer" placeholder="البحث بالاسم أو رقم الطالب">
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>الطالب</th><th>الرقم</th><th>الشعبة</th><th>الحالة</th><th>بدء</th><th>آخر حفظ</th><th>تسليم</th><th>العلامة</th><th>عرض</th></tr></thead>
+              <tbody id="studentTable"></tbody>
+            </table>
+          </div>
+          <section id="attemptDetail" class="hidden"></section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>مدرسة ذكور وادي السير الإعدادية – UNRWA | تصميم وإعداد: عامر كراجه | © 2026</footer>
+  <script src="config.js"></script>
+  <script src="teacher.js"></script>
+</body>
+</html>

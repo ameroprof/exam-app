@@ -1,0 +1,176 @@
+:root {
+  --ink: #17202a;
+  --muted: #657181;
+  --line: #d8dee5;
+  --paper: #fff;
+  --wash: #f3f6f8;
+  --teal: #087c70;
+  --teal-dark: #075e56;
+  --gold: #d6a62f;
+  --red: #b53a3a;
+  --green: #1f7a55;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--wash);
+  color: var(--ink);
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  line-height: 1.55;
+}
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+
+.school-header {
+  min-height: 86px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 18px;
+  padding: 12px clamp(16px, 4vw, 48px);
+  border-bottom: 4px solid var(--gold);
+  background: var(--paper);
+}
+
+.school-name { display: flex; flex-direction: column; }
+.school-name strong { font-size: 17px; }
+.school-name span { color: var(--muted); font-size: 13px; }
+.exam-title { font-size: 14px; font-weight: 700; }
+
+.app-shell {
+  width: min(980px, calc(100% - 32px));
+  margin: 28px auto 64px;
+}
+
+.panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.login-panel, .success-panel { max-width: 520px; margin: 32px auto; padding: 28px; }
+.panel-heading { margin-bottom: 20px; }
+.eyebrow { color: var(--teal); font-size: 13px; font-weight: 800; }
+.panel-heading h1, .success-panel h1 { margin: 4px 0 0; font-size: 24px; }
+
+.form-grid { display: grid; gap: 15px; }
+.form-grid label { display: grid; gap: 6px; font-weight: 700; }
+.form-grid input {
+  width: 100%;
+  height: 48px;
+  border: 1px solid #bbc5cf;
+  border-radius: 6px;
+  padding: 0 12px;
+  background: #fff;
+}
+.form-grid input:focus { outline: 3px solid rgba(8,124,112,.14); border-color: var(--teal); }
+
+.primary-button, .secondary-button, .danger-button {
+  min-height: 44px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  padding: 8px 18px;
+  font-weight: 800;
+}
+.primary-button { background: var(--teal); color: #fff; }
+.primary-button:hover { background: var(--teal-dark); }
+.secondary-button { border-color: var(--line); background: #fff; color: var(--ink); }
+.danger-button { background: var(--red); color: #fff; }
+
+.error-message { min-height: 22px; color: var(--red); margin: 10px 0 0; }
+.hidden { display: none !important; }
+
+.student-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+.student-strip div { display: grid; gap: 3px; padding: 12px; border-left: 1px solid var(--line); }
+.student-strip div:last-child { border-left: 0; }
+.student-strip span { color: var(--muted); font-size: 12px; }
+.instructions-list { padding-right: 20px; margin: 20px 0 24px; }
+.instructions-list li { margin: 8px 0; }
+
+.exam-topbar {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.timer-box { display: flex; align-items: baseline; gap: 8px; margin-left: auto; }
+.timer-box span { color: var(--muted); font-size: 12px; }
+.timer-box strong { min-width: 70px; font-size: 20px; color: var(--red); }
+.save-status { color: var(--muted); font-size: 13px; }
+.save-status.saved { color: var(--green); }
+.save-status.saving { color: #9a7415; }
+
+.exam-layout { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 12px; }
+.question-nav {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-content: start;
+  gap: 7px;
+  padding: 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.question-nav button {
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #fff;
+  color: var(--ink);
+}
+.question-nav button.answered { background: #dff3ec; border-color: #86baa4; }
+.question-nav button.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+.question-panel { min-height: 430px; padding: 24px; }
+.question-meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; }
+.question-panel h2 { min-height: 58px; font-size: 21px; margin: 14px 0 22px; }
+.answer-options { display: grid; gap: 9px; }
+.answer-option { display: flex; align-items: flex-start; gap: 10px; border: 1px solid var(--line); border-radius: 6px; padding: 12px; }
+.answer-option.selected { border-color: var(--teal); background: #edf8f6; }
+.answer-option input { margin-top: 4px; }
+.text-answer, .analysis-answer {
+  width: 100%;
+  border: 1px solid #bbc5cf;
+  border-radius: 6px;
+  padding: 12px;
+}
+.text-answer { height: 48px; }
+.analysis-answer { min-height: 130px; resize: vertical; }
+.question-actions { display: flex; justify-content: space-between; margin-top: 24px; }
+
+.review-summary { display: grid; gap: 8px; margin: 18px 0; }
+.review-row { display: grid; grid-template-columns: 90px 1fr; gap: 10px; border-bottom: 1px solid var(--line); padding: 8px 0; }
+.submit-actions { display: flex; justify-content: space-between; gap: 10px; }
+.success-panel { text-align: center; }
+.success-mark { width: 64px; height: 64px; display: grid; place-items: center; margin: 0 auto 12px; border-radius: 50%; background: #daf1e6; color: var(--green); font-size: 34px; }
+
+footer { text-align: center; color: var(--muted); border-top: 1px solid var(--line); background: #fff; padding: 14px; font-size: 12px; }
+
+@media (max-width: 760px) {
+  .school-header { grid-template-columns: 1fr; text-align: center; }
+  .exam-title { font-size: 12px; }
+  .app-shell { width: min(100% - 20px, 980px); margin-top: 16px; }
+  .student-strip { grid-template-columns: 1fr; }
+  .student-strip div { border-left: 0; border-bottom: 1px solid var(--line); }
+  .student-strip div:last-child { border-bottom: 0; }
+  .exam-topbar { flex-wrap: wrap; }
+  .timer-box { width: 100%; margin-left: 0; }
+  .exam-layout { grid-template-columns: 1fr; }
+  .question-nav { grid-template-columns: repeat(9, 1fr); }
+  .question-panel { min-height: 390px; padding: 16px; }
+  .submit-actions { flex-direction: column-reverse; }
+}

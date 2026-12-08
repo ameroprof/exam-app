@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الامتحان النهائي - المهارات الرقمية</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="school-header">
+    <div class="school-name">
+      <strong>مدرسة ذكور وادي السير الإعدادية</strong>
+      <span>وكالة الأمم المتحدة لإغاثة وتشغيل اللاجئين الفلسطينيين – UNRWA</span>
+    </div>
+    <div class="exam-title">الامتحان النهائي للفصل الدراسي | المهارات الرقمية | الصف الثامن</div>
+  </header>
+
+  <main class="app-shell">
+    <section id="loginView" class="panel login-panel">
+      <div class="panel-heading">
+        <span class="eyebrow">دخول الطالب</span>
+        <h1>بيانات الامتحان</h1>
+      </div>
+      <form id="loginForm" class="form-grid" novalidate>
+        <label>رقم الطالب من 7-8 خانات
+          <input id="studentNumber" inputmode="numeric" pattern="[0-9]{7,8}" maxlength="8" autocomplete="off" required>
+        </label>
+        <label>اسم الطالب كاملًا
+          <input id="fullName" autocomplete="name" required>
+        </label>
+        <label>الرقم السري PIN
+          <input id="pin" type="password" inputmode="numeric" autocomplete="off" required>
+        </label>
+        <button class="primary-button" type="submit">الانتقال إلى التعليمات</button>
+      </form>
+      <p id="loginError" class="error-message" role="alert"></p>
+    </section>
+
+    <section id="instructionsView" class="panel hidden">
+      <div class="panel-heading">
+        <span class="eyebrow">تعليمات الامتحان</span>
+        <h1 id="instructionsName">مرحباً</h1>
+      </div>
+      <div class="student-strip">
+        <div><span>الشعبة</span><strong id="studentSection">-</strong></div>
+        <div><span>العلامة الكلية</span><strong>40</strong></div>
+        <div><span>المدة</span><strong>40 دقيقة</strong></div>
+      </div>
+      <ul class="instructions-list">
+        <li>اقرأ كل سؤال جيداً قبل اختيار الإجابة.</li>
+        <li>يتم حفظ الإجابات على الخادم، ولا يعتمد الحفظ قبل ظهور تأكيد الخادم.</li>
+        <li>يمكن مراجعة الإجابات قبل التسليم النهائي.</li>
+        <li>لن يسمح للطالب ببدء محاولة ثانية بعد التسليم.</li>
+      </ul>
+      <button id="startExamButton" class="primary-button">بدء الامتحان</button>
+      <p id="startError" class="error-message"></p>
+    </section>
+
+    <section id="examView" class="hidden">
+      <div class="exam-topbar">
+        <div class="timer-box"><span>الوقت المتبقي</span><strong id="timer">40:00</strong></div>
+        <div class="save-status" id="saveStatus" aria-live="polite">لم يتم الحفظ بعد</div>
+        <button id="reviewButton" class="secondary-button">مراجعة الإجابات</button>
+      </div>
+
+      <div class="exam-layout">
+        <aside class="question-nav" id="questionNav" aria-label="تنقل الأسئلة"></aside>
+        <article class="panel question-panel">
+          <div class="question-meta">
+            <span id="questionNumber">السؤال 1</span>
+            <span id="questionMarks">درجة واحدة</span>
+          </div>
+          <h2 id="questionStem"></h2>
+          <div id="answerArea"></div>
+          <div class="question-actions">
+            <button id="prevQuestion" class="secondary-button">السابق</button>
+            <button id="nextQuestion" class="primary-button">التالي</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="reviewView" class="panel hidden">
+      <div class="panel-heading">
+        <span class="eyebrow">مراجعة نهائية</span>
+        <h1>راجع إجاباتك قبل التسليم</h1>
+      </div>
+      <div id="reviewSummary" class="review-summary"></div>
+      <div class="submit-actions">
+        <button id="backToExam" class="secondary-button">العودة للإجابات</button>
+        <button id="submitExam" class="danger-button">تسليم الامتحان نهائياً</button>
+      </div>
+      <p id="submitError" class="error-message"></p>
+    </section>
+
+    <section id="successView" class="panel hidden success-panel">
+      <div class="success-mark">✓</div>
+      <h1>تم تسليم الامتحان بنجاح</h1>
+      <p>تم تأكيد التسليم من الخادم. لا يمكنك بدء محاولة جديدة.</p>
+      <strong id="submittedTime"></strong>
+    </section>
+  </main>
+
+  <footer>مدرسة ذكور وادي السير الإعدادية – UNRWA | تصميم وإعداد: عامر كراجه | © 2026</footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
