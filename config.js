@@ -1,3 +1,1 @@
-// ضع عنوان النشر الجديد من Google Apps Script بعد نشره كتطبيق ويب.
-// مثال: https://script.google.com/macros/s/AKfy.../exec
-window.EXAM_API_URL = '';
+window.EXAM_API_URL = 'https://script.google.com/macros/s/AKfycbzlISRAkm5Gu31Ms6HBdCnFExShRZ3NO9_KCCftS4-OrPu5l3HTyLao5J64_vlFiCMD6g/exec';
