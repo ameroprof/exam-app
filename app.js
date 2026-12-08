@@ -151,9 +151,12 @@ function newScratchBlock(type) {
 
 function getPracticalAnswer(questionId) {
   const answer = state.answers[questionId];
-  return answer && typeof answer === 'object' && Array.isArray(answer.blocks)
-    ? answer
-    : { blocks: [], run: null };
+  if (answer && typeof answer === 'object' && Array.isArray(answer.blocks)) return answer;
+  return {
+    blocks: [],
+    run: null,
+    previousResponse: answer === undefined || answer === '' ? '' : String(answer),
+  };
 }
 
 function setPracticalAnswer(questionId, answer) {
@@ -174,6 +177,12 @@ function renderScratchEditor(area, question) {
   hint.className = 'practical-hint';
   hint.textContent = 'ابنِ برنامجك باختيار اللبنات أو سحبها، ثم اضغط تشغيل لمشاهدة النتيجة على المنصة.';
   area.appendChild(hint);
+  if (answer.previousResponse) {
+    const previousResponse = document.createElement('p');
+    previousResponse.className = 'practical-hint';
+    previousResponse.textContent = `إجابتك الكتابية السابقة: ${answer.previousResponse}`;
+    area.appendChild(previousResponse);
+  }
   editor.innerHTML = `
     <section class="scratch-panel">
       <h3 class="scratch-panel-title">لبنات الأوامر</h3>
@@ -527,9 +536,20 @@ function renderReview() {
   summary.innerHTML = '';
   state.questions.forEach((question, index) => {
     const value = state.answers[question.id];
+    let response = value;
+    if (value && typeof value === 'object' && Array.isArray(value.blocks)) {
+      response = value.blocks.map(block => {
+        const definition = SCRATCH_BLOCKS.find(item => item.type === block.type);
+        const fields = Object.values(block.values || {}).filter(item => item !== '');
+        return `${definition ? definition.label : block.type}${fields.length ? ` (${fields.join('، ')})` : ''}`;
+      }).join(' ← ') || value.previousResponse || 'لم تُضف لبنات';
+      if (value.run?.ran) response += ' — تم تشغيل البرنامج';
+    } else if (typeof value === 'boolean') {
+      response = value ? 'صح' : 'خطأ';
+    }
     const row = document.createElement('div');
     row.className = 'review-row';
-    row.innerHTML = `<strong>السؤال ${index + 1}</strong><span>${value === undefined || value === '' ? 'غير مجاب' : escapeHtml(typeof value === 'boolean' ? (value ? 'صح' : 'خطأ') : value)}</span>`;
+    row.innerHTML = `<strong>السؤال ${index + 1}</strong><span>${value === undefined || value === '' ? 'غير مجاب' : escapeHtml(response)}</span>`;
     summary.appendChild(row);
   });
 }
