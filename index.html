@@ -12,7 +12,10 @@
       <strong>مدرسة ذكور وادي السير الإعدادية</strong>
       <span>وكالة الأمم المتحدة لإغاثة وتشغيل اللاجئين الفلسطينيين – UNRWA</span>
     </div>
-    <div class="exam-title">الامتحان النهائي للفصل الدراسي | المهارات الرقمية | الصف الثامن</div>
+    <div class="header-actions">
+      <a class="teacher-link" href="teacher.html">دخول المعلم</a>
+      <div class="exam-title">الامتحان النهائي للفصل الدراسي | المهارات الرقمية | الصف الثامن</div>
+    </div>
   </header>
 
   <main class="app-shell">
@@ -25,12 +28,10 @@
         <label>رقم الطالب من 7-8 خانات
           <input id="studentNumber" inputmode="numeric" pattern="[0-9]{7,8}" maxlength="8" autocomplete="off" required>
         </label>
-        <label>اسم الطالب كاملًا
-          <input id="fullName" autocomplete="name" required>
+        <label>الرقم السري PIN (اختياري)
+          <input id="pin" type="password" inputmode="numeric" autocomplete="off">
         </label>
-        <label>الرقم السري PIN
-          <input id="pin" type="password" inputmode="numeric" autocomplete="off" required>
-        </label>
+        <p class="login-warning">يُسترجع اسم الطالب من سجل المدرسة. ترك PIN فارغاً يسمح بالدخول باستخدام رقم الطالب وحده.</p>
         <button class="primary-button" type="submit">الانتقال إلى التعليمات</button>
       </form>
       <p id="loginError" class="error-message" role="alert"></p>
