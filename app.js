@@ -430,7 +430,7 @@ function setAnswer(questionId, value) {
 }
 
 async function saveAnswers() {
-  if (!state.attempt) return;
+  if (!state.attempt) return false;
   el('saveStatus').textContent = 'جارٍ تأكيد الحفظ من الخادم...';
   el('saveStatus').className = 'save-status saving';
   try {
@@ -439,9 +439,11 @@ async function saveAnswers() {
     state.lastSaved = result.savedAt;
     el('saveStatus').textContent = `تم التأكيد من الخادم • ${new Date(state.lastSaved).toLocaleTimeString('ar-JO')}`;
     el('saveStatus').className = 'save-status saved';
+    return true;
   } catch (error) {
     el('saveStatus').textContent = 'فشل الحفظ على الخادم';
     el('saveStatus').className = 'save-status';
+    return false;
   }
 }
 
@@ -559,7 +561,7 @@ async function submitExam(expired = false) {
   if (!expired && !confirm('هل تريد تسليم الامتحان نهائياً؟ لا يمكن التراجع بعد التأكيد.')) return;
   el('submitError').textContent = '';
   try {
-    await saveAnswers();
+    if (!await saveAnswers()) throw new Error('تعذر حفظ الإجابات الأخيرة؛ تحقق من الاتصال ثم أعد المحاولة.');
     const result = await api('submitAttempt', { attemptId: state.attempt.attemptId });
     if (!result.ok) throw new Error(result.error);
     clearInterval(state.timerId);
